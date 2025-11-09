@@ -1,0 +1,101 @@
+I want to build a Farmer–Dhalari Network Web Application using React (with Vite and JSX), Tailwind CSS (latest version), Node.js, Express.js, and MongoDB as the tech stack. The entire design should be dashboard-style, light-themed, responsive, and visually modern with smooth animations and transitions. Use Framer Motion for page transitions, shadcn/ui for notifications and forms, and lucide-react icons for consistency. The project should be completely user-friendly and accessible.
+
+The platform should have two user categories — Farmers and Dhalaris (brokers). When the user opens the website, it should first ask them to choose their role: Farmer or Dhalari. Based on the role selected, different authentication and dashboards will be provided.
+
+For authentication, Farmers will log in using a mobile number with OTP verification. The OTP process should be mocked for development purposes — the OTP can be generated server-side and displayed directly on the frontend using a notification or banner instead of sending SMS. Dhalaris will log in through Google Authentication, but since I don’t have an API key yet, just keep a placeholder comment where I can later add the Google OAuth credentials. After successful login, each user should be redirected to their respective dashboard.
+
+The Farmer dashboard will contain a navigation bar with the following sections:
+
+Crop Prediction
+
+Price Prediction
+
+Dhalari Info
+
+Contact & Help
+
+AI Chatbot
+
+Logout
+
+Under Crop Prediction, display a form with input fields for the crop name and month (you can optionally include soil type, irrigation, or area). When the farmer submits this form, show the predicted yield, risk level, and recommended farming practices on the same page using mock data (no external APIs).
+
+In Price Prediction, display a form with inputs for crop name, weight in kilograms, and month. Optionally include fields for district, grade, or whether the crop is organic. When submitted, display the estimated price per kg, total expected amount, and price range directly on the page. Use local heuristic or mock logic — no real API calls.
+
+The Dhalari Info page should show a table of all registered Dhalaris fetched from the backend, with their contact information, expected price range, area, and whether they are accepting new farmer connections. This list should be searchable and filterable by crop, area, or price range.
+
+The Contact & Help page will have a form where farmers can submit their details. The fields should include:
+
+Name
+
+Phone number
+
+Area (village/district)
+
+Crop name
+
+Quantity in kilograms
+
+Expected price per kg
+
+Harvest month
+
+Crop description
+
+Pickup option (farmer delivery or broker pickup)
+
+Payment preference (cash or UPI)
+
+Optional image uploads (mock local URLs)
+
+All farmer submissions should be saved in the database and visible to Dhalaris on their dashboard.
+
+The AI Chatbot should be available from the navbar for both Farmers and Dhalaris. It should open a chat-style page with user and bot bubbles, typing indicators, and message timestamps. The bot will reply with simple rule-based responses for now. Keep a clear comment in the code where I can later integrate an AI API key (for example, OpenAI or Gemini).
+
+For the Dhalari dashboard, the navbar should include:
+
+Dhalari Contact Info (Post Offers)
+
+Farmer Info
+
+Help
+
+AI Chatbot
+
+Logout
+
+In the Dhalari Contact Info section, display a form where Dhalaris can post their requirements. The input fields should include:
+
+Name
+
+Contact information (phone/email)
+
+Area
+
+Accepting new farmers or not (Accept/Decline)
+
+Expected price per kg
+
+Target crops (multi-select)
+
+Maximum quantity they can handle
+
+Description
+
+Optional fields like pickup availability, payment terms, and license ID
+
+Once submitted, this post should be visible to all Farmers on their Dhalari Info page.
+
+In the Farmer Info section of the Dhalari dashboard, display all farmers’ contact submissions from the backend with filters and search options.
+
+All forms throughout the project should use shadcn form components, validation rules, and show toasts for success and error messages. Include loading states, skeletons, and empty states for better UX.
+
+The backend should be structured with Node.js and Express, using MongoDB via Mongoose. Create schemas for Users, Farmer Contacts, Dhalari Posts, Prediction History, and Chat Messages. Implement routes for authentication, CRUD operations for both user types, and mock endpoints for predictions. Authentication should be handled using simple JWT or session cookies, with role-based middleware for route protection.
+
+In the project structure, the frontend (Vite React app) and backend (Express app) should be in separate folders under a root directory. Include a .env.example file that contains placeholders for the Google OAuth key and AI chatbot API key. Use clear comments to indicate where I can later insert real credentials.
+
+Design-wise, the dashboard should have a clean layout with a sidebar and topbar, large rounded cards, subtle shadows, and soft color palettes (light mode). Use icons that match farming and trading themes such as leaves, rupees, and location pins. Include smooth hover animations and transitions for navigation.
+
+The chatbot page should resemble a real chat layout with scrollable history, input box, send button, and persistent chat stored in the backend.
+
+Overall, the goal is to build a complete, good-looking, and interactive Farmer–Dhalari Network web app that works locally without any external API dependencies. All features should function with mock data and local logic, while keeping clear placeholders for future API integrations.
